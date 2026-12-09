@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+    >
+
+    <title>RSA Messenger</title>
+
+    <link rel="stylesheet" href="/app.css">
+
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+
+<main>
+
+    <header class="page-header">
+
+        <div>
+            <p class="eyebrow">THE RSA LAB</p>
+
+            <h1>
+                A secret message.<br>
+                A visible journey.
+            </h1>
+
+            <p class="intro">
+                Alice locks it. Eva intercepts it.
+                Bob uses his private key to unlock it.
+            </p>
+        </div>
+
+        <span class="tag">Interactive learning demo</span>
+
+    </header>
+
+    <ol class="steps" aria-label="Communication progress">
+
+        <li>
+            <span>1</span>
+
+            <div>
+                <strong>Generate</strong>
+                <small>Bob creates the keys</small>
+            </div>
+        </li>
+
+        <li>
+            <span>2</span>
+
+            <div>
+                <strong>Encrypt</strong>
+                <small>Alice locks the message</small>
+            </div>
+        </li>
+
+        <li>
+            <span>3</span>
+
+            <div>
+                <strong>Send</strong>
+                <small>Eva intercepts numbers</small>
+            </div>
+        </li>
+
+        <li>
+            <span>4</span>
+
+            <div>
+                <strong>Decrypt</strong>
+                <small>Bob recovers the text</small>
+            </div>
+        </li>
+
+    </ol>
+
+    <section class="next-step" aria-live="polite">
+
+        <span class="next-label">YOUR NEXT STEP</span>
+
+        <h2 id="instruction">Generate Bob’s keys</h2>
+
+        <p id="guidance">
+            Start with the example numbers below.
+        </p>
+
+    </section>
+
+    <section class="key-panel">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Start with a pair of keys</h2>
+
+                <p class="muted">
+                    The public key locks.
+                    The private key unlocks.
+                </p>
+            </div>
+
+            <span class="tag">Bob’s key workshop</span>
+
+        </div>
+
+        <div class="key-controls">
+
+            <label>
+                Prime p
+                <input id="p" type="number" value="61">
+            </label>
+
+            <label>
+                Prime q
+                <input id="q" type="number" value="53">
+            </label>
+
+            <label>
+                Public exponent e
+                <input id="e" type="number" value="17">
+            </label>
+
+            <button
+                    id="generate"
+                    class="primary"
+                    type="button"
+            >
+                1. Generate keys
+            </button>
+
+        </div>
+
+        <details>
+
+            <summary>Inspect the RSA values</summary>
+
+            <dl class="key-values">
+
+                <div>
+                    <dt>Prime p</dt>
+                    <dd id="value-p">—</dd>
+                </div>
+
+                <div>
+                    <dt>Prime q</dt>
+                    <dd id="value-q">—</dd>
+                </div>
+
+                <div>
+                    <dt>n = p × q</dt>
+                    <dd id="value-n">—</dd>
+                </div>
+
+                <div>
+                    <dt>φ(n)</dt>
+                    <dd id="value-phi">—</dd>
+                </div>
+
+                <div>
+                    <dt>Public e</dt>
+                    <dd id="value-e">—</dd>
+                </div>
+
+                <div>
+                    <dt>Private d</dt>
+                    <dd id="value-d">—</dd>
+                </div>
+
+            </dl>
+
+            <p class="muted">
+                Classroom view: you can inspect every value.
+                Eva receives no private key.
+            </p>
+
+        </details>
+
+    </section>
+
+    <div class="people">
+
+        <section class="person alice">
+
+            <header class="person-heading">
+
+                <span class="avatar">A</span>
+
+                <div>
+                    <h2>Alice</h2>
+                    <p>The sender</p>
+                </div>
+
+                <span id="alice-status" class="status">
+                    Waiting
+                </span>
+
+            </header>
+
+            <div class="key-box">
+
+                <span class="label">BOB’S PUBLIC KEY</span>
+
+                <p id="alice-key">
+                    Generate keys to begin.
+                </p>
+
+            </div>
+
+            <label for="message">Original message</label>
+
+            <textarea
+                    id="message"
+                    rows="3"
+                    maxlength="512"
+            >H</textarea>
+
+            <p id="byte-count" class="input-note"></p>
+
+            <button
+                    id="encrypt"
+                    class="primary"
+                    type="button"
+                    disabled
+            >
+                2. Encrypt message
+            </button>
+
+            <div class="output-heading">
+                <h3>Encrypted message</h3>
+                <span>mᵉ mod n</span>
+            </div>
+
+            <p id="cipher" class="output empty">
+                Your encrypted numbers appear here.
+            </p>
+
+            <button
+                    id="send"
+                    class="secondary"
+                    type="button"
+                    disabled
+            >
+                3. Send to Bob →
+            </button>
+
+        </section>
+
+        <section class="person eva">
+
+            <header class="person-heading">
+
+                <span class="avatar">E</span>
+
+                <div>
+                    <h2>Eva</h2>
+                    <p>The eavesdropper</p>
+                </div>
+
+                <span id="eva-status" class="status">
+                    Watching
+                </span>
+
+            </header>
+
+            <div class="key-box">
+
+                <span class="label">
+                    PUBLIC KEY SHE CAN SEE
+                </span>
+
+                <p id="eva-key">
+                    Generate keys to begin.
+                </p>
+
+            </div>
+
+            <h3>What Eva intercepts</h3>
+
+            <p class="muted">
+                A copy of the encrypted message
+                travelling to Bob.
+            </p>
+
+            <p id="intercepted" class="output empty">
+                Waiting for Alice to send.
+            </p>
+
+            <div class="explanation">
+
+                <strong>Numbers instead of words</strong>
+
+                <p>
+                    Eva gets the ciphertext and public key.
+                    Bob’s private key is not sent
+                    with the message.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="person bob">
+
+            <header class="person-heading">
+
+                <span class="avatar">B</span>
+
+                <div>
+                    <h2>Bob</h2>
+                    <p>The receiver</p>
+                </div>
+
+                <span id="bob-status" class="status">
+                    Waiting
+                </span>
+
+            </header>
+
+            <div class="key-box">
+
+                <span class="label">BOB’S PRIVATE KEY</span>
+
+                <p id="bob-key">
+                    Generate keys to begin.
+                </p>
+
+            </div>
+
+            <h3>Encrypted message received</h3>
+
+            <p id="received" class="output empty">
+                Waiting for Alice to send.
+            </p>
+
+            <button
+                    id="decrypt"
+                    class="primary"
+                    type="button"
+                    disabled
+            >
+                4. Decrypt message
+            </button>
+
+            <div class="output-heading">
+                <h3>Recovered message</h3>
+                <span>cᵈ mod n</span>
+            </div>
+
+            <p id="recovered" class="output recovered empty">
+                Bob’s original text appears here.
+            </p>
+
+            <p id="match" class="match" hidden></p>
+
+        </section>
+
+    </div>
+
+    <div id="route" class="route" aria-hidden="true">
+
+        <span>Alice sends</span>
+        <span>Eva copies</span>
+        <span>Bob receives</span>
+
+        <span class="packet"></span>
+
+    </div>
+
+    <div class="message-controls">
+
+        <p id="error" role="alert"></p>
+
+        <button
+                id="new-message"
+                class="text-button"
+                type="button"
+                disabled
+        >
+            ↺ Try another message
+        </button>
+
+    </div>
+
+    <section class="terminal">
+
+        <header class="terminal-header">
+
+            <div class="window-dots" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+            </div>
+
+            <h2>
+                RSA Messenger
+                <span>/ Java execution trace</span>
+            </h2>
+
+            <button id="clear-terminal" type="button">
+                Clear
+            </button>
+
+        </header>
+
+        <div class="terminal-toolbar">
+
+            <span>
+                <i id="terminal-light"></i>
+
+                <span
+                        id="terminal-status"
+                        aria-live="polite"
+                >
+                    Ready to run Java
+                </span>
+            </span>
+
+            <span>
+                CODE <b class="code-key">●</b>
+                &nbsp;
+                RESULT <b class="result-key">●</b>
+            </span>
+
+        </div>
+
+        <div
+                id="terminal"
+                class="terminal-body"
+                tabindex="0"
+                aria-label="Java method calls and results"
+        >
+
+            <div class="terminal-empty">
+
+                <strong>
+                    Waiting for your first action…
+                </strong>
+
+                <p>
+                    Generate keys to see Java’s
+                    method calls and results.
+                </p>
+
+            </div>
+
+        </div>
+
+        <footer class="terminal-footer">
+
+            <span>
+                First 8 bytes shown · every byte processed
+            </span>
+
+            <span id="line-count">0 lines</span>
+
+        </footer>
+
+    </section>
+
+    <footer class="page-footer">
+        A learning simulation with small keys and
+        byte-by-byte RSA. These are easy to break
+        and should not protect real secrets.
+    </footer>
+
+</main>
+
+</body>
+
+</html>
